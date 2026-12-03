@@ -1,0 +1,28 @@
+# Local databases and backups
+data/
+inbox/
+reports/
+.local/
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python files
+.venv/
+__pycache__/
+*.pyc
+
+# Local ticket exports
+osticket_import.jsonl
+ai_test_ticket.jsonl
+
+# Backups
+*.bak
+*.tar.gz
+dashboard_before_autorefresh.py

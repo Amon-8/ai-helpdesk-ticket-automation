@@ -1,0 +1,27 @@
+AI HELPDESK PIPELINE — WINDOWS QUICK START
+==========================================
+1. Extract the ZIP to Documents\helpdesk-ai-pipeline
+2. Open PowerShell (normal user, NOT administrator).
+3. Navigate into the extracted folder, for example:
+   cd "$HOME\Documents\helpdesk-ai-pipeline"
+4. Import five fictional tickets:
+   py -3.13 pipeline.py ingest --file sample_tickets.jsonl
+5. See the ticket queue:
+   py -3.13 pipeline.py list
+6. Create and open report:
+   py -3.13 pipeline.py export
+   notepad .\reports\triage.md
+
+OPTIONAL: Test local Qwen3 AI after confirming Ollama is running:
+   Remove-Item .\data\tickets.sqlite3
+   py -3.13 pipeline.py ingest --file sample_tickets.jsonl --ai
+   py -3.13 pipeline.py export
+   notepad .\reports\triage.md
+
+To watch a folder for incoming ticket JSONL files in a visible PowerShell window:
+   py -3.13 pipeline.py watch --dir inbox --interval 60 --ai
+   Ctrl+C stops it.
+
+No scheduled task or hidden background process is installed.
+External osTicket ticket creation is disabled unless an individual ticket is
+approved and explicitly posted using an API key. See README.md for details.
