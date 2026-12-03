@@ -2,6 +2,42 @@
 
 A local-first, portfolio-friendly IT support ticket triage system using **Python 3.13 + optional Ollama Qwen3 8B**. Starts with synthetic tickets and needs **no API credits, pip installs or Docker** for the first run.
 
+
+## System Architecture
+
+The AI Helpdesk uses a locally hosted workflow to collect,
+analyse and review IT support tickets.
+
+```mermaid
+flowchart TD
+    A["osTicket Support Portal"] --> B["MySQL Database"]
+    B -->|"Read-only access"| C["Python Ticket Watcher"]
+    C --> D["Python Triage Pipeline"]
+    D <-->|"Local AI inference"| E["Ollama Qwen3 8B"]
+    D --> F["SQLite Ticket Database"]
+    F --> G["Streamlit Dashboard"]
+    G --> H["Technician Review"]
+    H -->|"Approval or changes requested"| F
+```
+
+### Implemented Features
+
+- **Automatic ticket monitoring:** Checks osTicket for newly created tickets every 60 seconds.
+- **Read-only integration:** Retrieves tickets using a restricted MySQL account.
+- **AI-assisted triage:** Uses local Ollama Qwen3 8B to suggest priorities, categories, support teams and draft responses.
+- **Ticket dashboard:** Displays ticket statistics, classifications and potential duplicates, refreshing every 30 seconds.
+- **Human review:** Allows technicians to approve suggestions or request changes.
+- **Review history:** Records reviewer decisions, notes and status changes in SQLite.
+- **Privacy-focused design:** AI processing runs locally without paid external AI APIs.
+
+### Important Limitations
+
+- AI recommendations require technician verification.
+- Review decisions do not automatically update osTicket.
+- Draft responses are not automatically sent to users.
+- The application is a portfolio demonstration, not a production deployment.
+
+
 ## 1\. Requirements
 
 * Windows 11 and Python 3.13 (`py -3.13`), already installed in the user's SOC lab.
