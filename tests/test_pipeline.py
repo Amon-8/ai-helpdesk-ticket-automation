@@ -1,3 +1,4 @@
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,7 +19,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_idempotent_import(self):
         with tempfile.TemporaryDirectory() as td:
-            with connect(Path(td) / "db.sqlite") as conn:
+            with closing(connect(Path(td) / "db.sqlite")) as conn:
                 fixture = Path(__file__).resolve().parent.parent / "sample_tickets.jsonl"
                 first = ingest(conn, fixture)
                 second = ingest(conn, fixture)
